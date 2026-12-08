@@ -10,13 +10,13 @@ import static Actions.Action.navigate;
 import static Actions.Action.sendKey;
 import static Actions.Action.click;
 import static Actions.Action.isDisplayed;
-import static Util.DataKeys.PASSWORD;
-import static Util.DataKeys.USERNAME;
+import static Util.DataKeys.*;
 import static Util.HighlightElement.highlightElement;
 import static Util.ScenarioContext.getData;
 import static Util.ScenarioContext.saveData;
 import static Util.WaitUntil.waitUntil;
 
+///
 public class Login extends AbstractStepDef {
     @Given("user insert username {string}")
     public void userInsertUsername(String name) throws InterruptedException {
@@ -66,4 +66,45 @@ public class Login extends AbstractStepDef {
         waitUntil(3);
         sendKey(loginPage.getPasswordField(), getData(PASSWORD).toString());
     }
+
+
+    @And("user remains on login page")
+    public void userremainsonloginpage() {
+        waitUntil(1);
+        highlightElement(loginPage.getInvalidCredentials());
+        waitUntil(1);
+        Assert.assertEquals("Invalid credentials", loginPage.getInvalidCredentials().getText());
+    }
+
+    @And("user clicks on Admin button")
+    public void userclicksonAdminButton() {
+        click(homePage.getUserMeniu(), 1);
+        highlightElement(homePage.getAdminButton());
+        waitUntil(5);
+        click(homePage.getAdminButton(), 2);
+    }
+
+    @And("user select username")
+    public void userselectusername() {
+        waitUntil(2);
+        highlightElement(homePage.getUserfield());
+        waitUntil(3);
+    }
+
+    @And("user insert un nume {string}")
+    public void userinsertunnume(String nume) {
+        waitUntil(3);
+        sendKey(homePage.numefield(), nume);
+        saveData(NUME, nume);
+        waitUntil(3);
+
+    }
+    @And("user clicks on Search button")
+    public void userclicksonSearchbutton() {
+        click(homePage.getUserMeniu(), 1);
+        highlightElement(homePage.getSearchButton());
+        waitUntil(3);
+        click(homePage.getSearchButton(), 1);
+        waitUntil(3);
+}
 }

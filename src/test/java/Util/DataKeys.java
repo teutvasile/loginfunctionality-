@@ -2,5 +2,6 @@ package Util;
 
 public enum DataKeys {
     USERNAME,
-    PASSWORD;
+    PASSWORD,
+    NUME;
 }
